@@ -42,3 +42,7 @@ cross build --release --target aarch64-unknown-linux-musl
 ```
 
 systemd user unit: `deploy/hinew-relay.service`.
+
+## License
+
+BSD 3-Clause. Copyright (c) 2026, Kirsikka (GitHub: Tom039224). See `LICENSE`.
