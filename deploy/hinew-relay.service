@@ -1,0 +1,28 @@
+# systemd user unit: ~/.config/systemd/user/hinew-relay.service
+# Enable with: systemctl --user enable --now hinew-relay && sudo loginctl enable-linger $USER
+[Unit]
+Description=hi.new relay (remote MCP server)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=%h/.local/bin/hinew-relay --config %h/.config/hinew-relay/hinew-relay.toml serve
+Restart=on-failure
+RestartSec=5
+Environment=RUST_LOG=hinew_relay=info,warn
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+# Only the database is writable; config and secrets are read-only to the service.
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/hinew-relay
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+MemoryMax=256M
+
+[Install]
+WantedBy=default.target

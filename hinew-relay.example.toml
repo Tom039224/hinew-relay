@@ -1,0 +1,22 @@
+# hinew-relay configuration. Secrets are NOT stored here: they live in
+# separate 0600 files under secrets_dir (see README).
+listen = "127.0.0.1:8787"
+public_url = "https://YOUR-HOST.YOUR-TAILNET.ts.net"
+data_dir = "/home/YOUR_USER/.local/share/hinew-relay"
+secrets_dir = "/home/YOUR_USER/.config/hinew-relay/secrets"
+
+[hinew]
+origin = "https://hi.new"
+name = "your-handle"
+
+[oauth]
+allowed_redirect_uris = ["https://claude.ai/api/mcp/auth_callback"]
+access_token_ttl_secs = 3600
+refresh_token_ttl_secs = 2592000
+max_registered_clients = 20
+
+[send]
+allow_plaintext = false
+# Empty = any granted contact. List names to restrict where the relay may send.
+allowed_recipients = []
+max_per_hour = 20
